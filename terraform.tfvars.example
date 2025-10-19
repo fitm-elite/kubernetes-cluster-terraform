@@ -1,0 +1,46 @@
+github = {
+  username = "fitm-elite"
+  token    = "your-github-personal-access-token"
+}
+
+servers = {
+  # Master nodes (control plane) - at least one required
+  "k8s-master-1" = {
+    role                 = "master"
+    ssh_server           = "192.168.1.10"
+    ssh_port             = 22
+    ssh_username         = "root"
+    ssh_password         = ""
+    ssh_private_key_path = "~/.ssh/id_ed25519"
+  }
+
+  # Uncomment for HA (high availability) setup with multiple masters
+  # "k8s-master-2" = {
+  #   role                 = "master"
+  #   ssh_server           = "192.168.1.11"
+  #   ssh_port             = 22
+  #   ssh_username         = "root"
+  #   ssh_password         = ""
+  #   ssh_private_key_path = "~/.ssh/id_ed25519"
+  # }
+
+  # Agent nodes (worker nodes) - optional, can have as many as needed
+  "k8s-agent-1" = {
+    role                 = "agent"
+    ssh_server           = "192.168.1.20"
+    ssh_port             = 22
+    ssh_username         = "root"
+    ssh_password         = ""
+    ssh_private_key_path = "~/.ssh/id_ed25519"
+  }
+
+  "k8s-agent-2" = {
+    role                 = "agent"
+    ssh_server           = "192.168.1.21"
+    ssh_port             = 22
+    ssh_username         = "root"
+    ssh_password         = ""
+    ssh_private_key_path = "~/.ssh/id_ed25519"
+  }
+}
+
